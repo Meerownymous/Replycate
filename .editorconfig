@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# A refusal is named for its kind.
+snippers.interfaces_without_noun = IRefusal
