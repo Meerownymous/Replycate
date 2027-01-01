@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <!-- A member that implements an interface has its comment there. -->
+        <NoWarn>$(NoWarn);CS1591</NoWarn>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <PackageId>Replycate</PackageId>
+        <Authors>Meerownymous</Authors>
+        <Description>The refusals that most use cases share, as small objects: NoSuch, Incomplete, Unacceptable, Forbidden and Conflict.</Description>
+        <PackageTags>usecase;outcome;result;refusal;discriminated-union;oneof</PackageTags>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageProjectUrl>https://github.com/Meerownymous/Replycate</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/Meerownymous/Replycate</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="../../README.md" Pack="true" PackagePath="/" />
+    </ItemGroup>
+
+</Project>

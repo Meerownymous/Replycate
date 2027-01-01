@@ -1,0 +1,15 @@
+<Project>
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- A broken C# rule fails the build. The package serves this repo alone. -->
+        <PackageReference Include="Snippers.Harsh" Version="0.1.0-preview.14" PrivateAssets="all" />
+    </ItemGroup>
+
+</Project>
