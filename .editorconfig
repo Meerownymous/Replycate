@@ -3,3 +3,5 @@ root = true
 [*.cs]
 # A refusal is named for its kind.
 snippers.interfaces_without_noun = IRefusal
+# Done says everything with its name.
+snippers.empty_types = Done

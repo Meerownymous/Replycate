@@ -58,6 +58,7 @@ If a use case returns plain data, it needs no object of ours. These say more tha
 
 | Answer | What it says | Example |
 | --- | --- | --- |
+| `Done` | The wish is fulfilled, and there is nothing to return | `new Done()` |
 | `Created<T>` | The wish made something new, and `Content` is what the caller needs of it | `new Created<Guid>(postId)` |
 | `Accepted<T>` | The wish is taken on and the work still runs, and `Content` is what the caller needs to ask for it | `new Accepted<Guid>(exportId)` |
 

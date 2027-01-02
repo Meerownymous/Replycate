@@ -9,7 +9,7 @@
     <PropertyGroup>
         <PackageId>Replycate</PackageId>
         <Authors>Meerownymous</Authors>
-        <Description>The answers that most use cases share, as small objects: Created and Accepted for success, and NoSuch, Conflict and six more for a refusal.</Description>
+        <Description>The answers that most use cases share, as small objects: Done, Created and Accepted for success, and NoSuch, Conflict and six more for a refusal.</Description>
         <PackageTags>usecase;outcome;result;success;refusal;discriminated-union;oneof</PackageTags>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageReadmeFile>README.md</PackageReadmeFile>

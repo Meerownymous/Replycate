@@ -30,6 +30,7 @@ Two rules are only for this repo:
 | Where | What is allowed | Why |
 | --- | --- | --- |
 | `SNIP4001_InterfaceNoun`, in `.editorconfig` | a class that implements `IRefusal` without that noun in its name | a refusal is named for its kind |
+| `SNIP1008_EmptyObject`, in `.editorconfig` | `Done` without a content | its name says everything |
 | `CS1591`, in `src/Replycate` and the tests | a member without a comment | the comment is on the interface |
 | the refusals with a type parameter | `where T : notnull` | without it, `Content()` could return null |
 
@@ -44,7 +45,7 @@ The collection grows. Add a refusal if two apps would refuse for the same reason
 | a row that says when to take it | the table in `README.md` |
 | its usual HTTP answer | AspDeck |
 
-Add a good answer if it tells the caller more than the data alone. It is a record without an interface. It needs a test, a
+Add a good answer if it tells the caller more than the data alone. It is a record with a `Content` and without an interface. It needs a test, a
 row in the table of the good answers and its usual HTTP answer in AspDeck.
 
 ## Publish
