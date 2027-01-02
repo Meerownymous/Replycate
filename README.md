@@ -89,9 +89,3 @@ Each kind takes a text, or a value or a record of your own, such as `new Unaccep
 | ask `default(NoSuch)` for its content | it throws an `UnmadeRefusalException`, because nobody gave it one |
 | need a kind that is not here | write your own. A refusal implements `IRefusal`, and a good answer needs no interface |
 | also use `Microsoft.AspNetCore.Http.HttpResults` in a file | write `Replycate.Conflict`, because ASP.NET has a `Conflict`, a `Created<T>` and an `Accepted<T>` too |
-
-## Where it is used
-
-- [Eluvion](https://github.com/Meerownymous/Eluvion) builds use cases as chains of objects.
-- [Apia](https://github.com/Meerownymous/Apia) stores the data of an app.
-- [AspDeck](https://github.com/Meerownymous/AspDeck) builds a web app from objects.

@@ -43,10 +43,9 @@ The collection grows. Add a refusal if two apps would refuse for the same reason
 | a `readonly struct` with a text and one with a type parameter | a file in `src/Replycate` |
 | both forms in the tests | `MadeRefusals`, `UnmadeRefusals` and `RefusalTests` |
 | a row that says when to take it | the table in `README.md` |
-| its usual HTTP answer | AspDeck |
 
-Add a good answer if it tells the caller more than the data alone. It is a record with a `Content` and without an interface. It needs a test, a
-row in the table of the good answers and its usual HTTP answer in AspDeck.
+Add a good answer if it tells the caller more than the data alone. It is a record with a `Content` and without an interface. It needs a test
+and a row in the table of the good answers.
 
 ## Publish
 
