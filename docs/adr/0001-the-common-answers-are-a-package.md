@@ -13,7 +13,7 @@ that it made something new, and each web route has to say it.
 
 ## Consequences
 
-- Eluvion, Apia and AspDeck reference Replycate.
+- Eluvion, Apia and the package AspDeck.Eluvion reference Replycate. AspDeck itself doesn't.
 - A refusal is a struct with a content. No answer knows an HTTP status, because AspDeck decides that.
 - A library can return a refusal to an app that uses none of our other libraries.
 
