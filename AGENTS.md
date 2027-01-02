@@ -1,6 +1,6 @@
 # Replycate
 
-The refusals that most use cases share, as small objects for .NET. [README.md](README.md) shows them.
+The answers that most use cases share, good and bad, as small objects for .NET. [README.md](README.md) shows them.
 
 ## Rules
 
@@ -23,7 +23,7 @@ Two rules are only for this repo:
 | Rule | Why |
 | --- | --- |
 | The package references no other package. The tests and the example may | every library can take it |
-| A refusal holds its content and does nothing else | what follows from it, such as an HTTP status, belongs to the library that answers |
+| An answer holds its content and does nothing else | what follows from it, such as an HTTP status, belongs to the library that answers |
 
 ### Exceptions of this repo
 
@@ -33,9 +33,9 @@ Two rules are only for this repo:
 | `CS1591`, in `src/Replycate` and the tests | a member without a comment | the comment is on the interface |
 | the refusals with a type parameter | `where T : notnull` | without it, `Content()` could return null |
 
-### A new kind of refusal
+### A new kind of answer
 
-Add one if two apps would refuse for the same reason. It needs these parts:
+The collection grows. Add a refusal if two apps would refuse for the same reason. It needs these parts:
 
 | What | Where |
 | --- | --- |
@@ -43,6 +43,9 @@ Add one if two apps would refuse for the same reason. It needs these parts:
 | both forms in the tests | `MadeRefusals`, `UnmadeRefusals` and `RefusalTests` |
 | a row that says when to take it | the table in `README.md` |
 | its usual HTTP answer | AspDeck |
+
+Add a good answer if it tells the caller more than the data alone. It is a record without an interface. It needs a test, a
+row in the table of the good answers and its usual HTTP answer in AspDeck.
 
 ## Publish
 

@@ -1,7 +1,7 @@
 # Replycate
 
-Replycate has the refusals that most use cases share, as small objects for .NET. A use case returns them as values, so its
-signature tells you everything that can happen. The package needs no other library.
+Replycate has the answers that most use cases share, good and bad, as small objects for .NET. A use case returns them as
+values, so its signature tells you everything that can happen. The package needs no other library.
 
 ```bash
 dotnet add package Replycate
@@ -52,6 +52,14 @@ Somebody else has Dune.
 We have no Momo.
 ```
 
+## The good answers
+
+If a use case returns plain data, it needs no object of ours. These say more than the data alone:
+
+| Answer | What it says | Example |
+| --- | --- | --- |
+| `Created<T>` | The wish made something new, and `Content` is what the caller needs of it | `new Created<Guid>(postId)` |
+
 ## The refusals
 
 The kind tells the caller what to do, and the content says what it is about.
@@ -60,9 +68,12 @@ The kind tells the caller what to do, and the content says what it is about.
 | --- | --- | --- |
 | `NoSuch` | Nothing has the name or the id in the wish | `new NoSuch<Guid>(postId)` |
 | `Incomplete` | It is there but not complete yet, so the caller can try again later | `new Incomplete<Guid>(videoId)` |
+| `Expired` | It was there or valid once, but no longer | `new Expired<Guid>(invitationId)` |
 | `Unacceptable` | The wish breaks a rule, so the caller has to change it | `new Unacceptable("A post needs a text.")` |
 | `Forbidden` | This person may not do it | `new Forbidden("Only the author may delete it.")` |
 | `Conflict` | The wish no longer fits the data, for example because somebody else was faster | `new Conflict("The seat is taken.")` |
+| `TooMany` | A limit is reached | `new TooMany("You can have three worlds.")` |
+| `Unavailable` | Something that the wish needs doesn't answer, so the caller can try again later | `new Unavailable("The bank doesn't answer.")` |
 
 Each kind takes a text, or a value or a record of your own, such as `new Unacceptable<Fault>(fault)`.
 
@@ -70,12 +81,12 @@ Each kind takes a text, or a value or a record of your own, such as `new Unaccep
 
 | If you | then |
 | --- | --- |
-| answer over HTTP | send `Content()`, because the refusal itself becomes `{}` in JSON |
-| compare two refusals of the same kind | they are equal if their contents are equal |
+| answer over HTTP with a refusal | send `Content()`, because the refusal itself becomes `{}` in JSON |
+| compare two answers of the same kind | they are equal if their contents are equal |
 | leave out the content | it doesn't compile. Only `new Conflict()` may go without a reason |
 | ask `default(NoSuch)` for its content | it throws an `UnmadeRefusalException`, because nobody gave it one |
-| need a kind that is not here | write your own and implement `IRefusal` |
-| also use `Microsoft.AspNetCore.Http.HttpResults` in a file | write `Replycate.Conflict`, because ASP.NET has a `Conflict` too |
+| need a kind that is not here | write your own. A refusal implements `IRefusal`, and a good answer needs no interface |
+| also use `Microsoft.AspNetCore.Http.HttpResults` in a file | write `Replycate.Conflict`, because ASP.NET has a `Conflict` and a `Created<T>` too |
 
 ## Where it is used
 
