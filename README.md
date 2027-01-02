@@ -59,6 +59,7 @@ If a use case returns plain data, it needs no object of ours. These say more tha
 | Answer | What it says | Example |
 | --- | --- | --- |
 | `Created<T>` | The wish made something new, and `Content` is what the caller needs of it | `new Created<Guid>(postId)` |
+| `Accepted<T>` | The wish is taken on and the work still runs, and `Content` is what the caller needs to ask for it | `new Accepted<Guid>(exportId)` |
 
 ## The refusals
 
@@ -86,7 +87,7 @@ Each kind takes a text, or a value or a record of your own, such as `new Unaccep
 | leave out the content | it doesn't compile. Only `new Conflict()` may go without a reason |
 | ask `default(NoSuch)` for its content | it throws an `UnmadeRefusalException`, because nobody gave it one |
 | need a kind that is not here | write your own. A refusal implements `IRefusal`, and a good answer needs no interface |
-| also use `Microsoft.AspNetCore.Http.HttpResults` in a file | write `Replycate.Conflict`, because ASP.NET has a `Conflict` and a `Created<T>` too |
+| also use `Microsoft.AspNetCore.Http.HttpResults` in a file | write `Replycate.Conflict`, because ASP.NET has a `Conflict`, a `Created<T>` and an `Accepted<T>` too |
 
 ## Where it is used
 
